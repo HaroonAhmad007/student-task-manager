@@ -1,70 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Task Manager</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Organize your study tasks by subject and track your progress.">
+  <title>Student Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <main class="app">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">✓</div>
+      <p class="eyebrow">STUDY SMARTER</p>
+      <h1>Student Task Manager</h1>
+      <p class="subtitle">A little progress each day adds up to big results.</p>
+    </header>
 
-    <div class="container">
-
-        <h1>Student Task Manager</h1>
-        <p>Manage your daily study tasks</p>
-
-        <!-- Subjects -->
-        <h3>My Subjects</h3>
-
+    <section class="panel" aria-labelledby="subjects-heading">
+      <div class="section-heading">
         <div>
-            <button>Math</button>
-            <button>English</button>
-            <button>Science</button>
-            <button>Computer</button>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h2 id="subjects-heading">My subjects</h2>
         </div>
+        <span class="section-hint">Choose a subject</span>
+      </div>
+      <div class="subjects" id="subjectButtons" aria-label="Filter by subject">
+        <button class="subject-chip active" type="button" data-subject="All" aria-pressed="true">All subjects</button>
+        <button class="subject-chip" type="button" data-subject="Math" aria-pressed="false">Math</button>
+        <button class="subject-chip" type="button" data-subject="English" aria-pressed="false">English</button>
+        <button class="subject-chip" type="button" data-subject="Science" aria-pressed="false">Science</button>
+        <button class="subject-chip" type="button" data-subject="Computer" aria-pressed="false">Computer</button>
+      </div>
+    </section>
 
-        <br>
-
-        <!-- Add Task -->
-        <div class="task-input">
-            <input type="text" id="taskInput" placeholder="Enter a new task...">
-
-            <button onclick="addTask()">
-                Add Task
-            </button>
+    <section class="panel" aria-labelledby="add-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MAKE IT HAPPEN</p>
+          <h2 id="add-heading">Add a task</h2>
         </div>
+      </div>
+      <form id="taskForm" class="task-form">
+        <label class="sr-only" for="taskInput">Task description</label>
+        <input id="taskInput" name="task" type="text" maxlength="120" placeholder="What do you need to study?" required>
+        <label class="sr-only" for="subjectSelect">Task subject</label>
+        <select id="subjectSelect" name="subject">
+          <option value="Math">Math</option>
+          <option value="English">English</option>
+          <option value="Science">Science</option>
+          <option value="Computer">Computer</option>
+        </select>
+        <button class="primary-btn" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+      </form>
+      <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+    </section>
 
-        <!-- Search -->
-        <input type="text" id="searchInput" class="search" placeholder="Search tasks..." oninput="displayTasks()">
+    <section class="stats" aria-label="Task statistics">
+      <article class="stat-card">
+        <span class="stat-icon total-icon" aria-hidden="true">▤</span>
+        <div><p>Total tasks</p><strong id="totalTasks">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon done-icon" aria-hidden="true">✓</span>
+        <div><p>Completed</p><strong id="completedTasks">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon pending-icon" aria-hidden="true">◷</span>
+        <div><p>Pending</p><strong id="pendingTasks">0</strong></div>
+      </article>
+    </section>
 
-        <!-- Filters -->
-        <div class="filters">
-            <button onclick="setFilter('all')">All</button>
-            <button onclick="setFilter('pending')">Pending</button>
-            <button onclick="setFilter('completed')">Completed</button>
+    <section class="panel task-panel" aria-labelledby="tasks-heading">
+      <div class="section-heading task-heading">
+        <div>
+          <p class="eyebrow">STAY ON TRACK</p>
+          <h2 id="tasks-heading">Your tasks</h2>
         </div>
+        <label class="search-wrap">
+          <span class="sr-only">Search tasks</span>
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search tasks..." autocomplete="off">
+        </label>
+      </div>
 
-        <!-- Task Counter -->
-        <div class="task-info">
-            <span>Total: <strong id="totalTasks">0</strong></span>
-            <span>Completed: <strong id="completedTasks">0</strong></span>
-            <span>Pending: <strong id="pendingTasks">0</strong></span>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks by status">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="pending" aria-pressed="false">Pending</button>
+          <button class="filter-btn" type="button" data-filter="completed" aria-pressed="false">Completed</button>
         </div>
+        <button id="clearAllBtn" class="text-danger" type="button">Clear all</button>
+      </div>
 
-        <!-- Task List -->
-        <ul id="taskList"></ul>
-
-        <!-- Clear All -->
-        <button class="clear-btn" onclick="clearAllTasks()">
-            Clear All Tasks
-        </button>
-
-    </div>
-
-    <script src="script.js"></script>
-
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <div id="emptyState" class="empty-state">
+        <span aria-hidden="true">✦</span>
+        <h3>No tasks here yet</h3>
+        <p>Add a task above and take the first step.</p>
+      </div>
+    </section>
+    <footer>Made for focused minds <span aria-hidden="true">✦</span></footer>
+  </main>
 </body>
-
 </html>
